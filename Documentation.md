@@ -1,6 +1,6 @@
 ### Options
 
-* execute bangs when a mouse event happens. There are currently three action types:
+* The plugin executes bangs when a mouse event happens. There are currently three action types:
     * **`ClickAction`** and **`ReleaseAction`** get executed when the left mouse button is pressed or released.
     * **`DragAction`** gets executed when the left mouse button is pressed and the mouse moves.
 
