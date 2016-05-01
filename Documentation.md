@@ -39,3 +39,4 @@ StringAlign=CenterCenter
 FontColor=FFFFFF
 Text=0, 0
 ```
+[download](https://github.com/NighthawkSLO/Slider.dll/blob/master/Skin/SliderExample_2.1.0.26.rmskin)
