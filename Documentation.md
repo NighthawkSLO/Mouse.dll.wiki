@@ -5,6 +5,8 @@
 
 * The plugin executes bangs when a mouse event happens. There are currently three action types:
     * **`ClickAction`** and **`ReleaseAction`** get executed when a mouse button is pressed or released.
+    * **`HoldAction`** gets executed when a mouse button is held for a delay
+        * **`HoldDelay`** delay in miliseconds for the action - default `500`
     * **`DragAction`** gets executed when a mouse button is pressed and the mouse moves.
 
 * All actions substitute temporary variables `$MouseX$` and `$MouseY$` with the mouse coordinates
