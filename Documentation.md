@@ -6,7 +6,7 @@
 * The plugin executes bangs when a mouse event happens. There are currently three action types:
     * **`ClickAction`** and **`ReleaseAction`** get executed when a mouse button is pressed or released.
     * **`HoldAction`** gets executed when a mouse button is held for a delay
-        * **`HoldDelay`** delay in miliseconds for the action - default `500`
+        * **`HoldDelay`** delay in miliseconds for the action - default `300`
     * **`DragAction`** gets executed when a mouse button is pressed and the mouse moves.
 
 * All actions substitute temporary variables `$MouseX$` and `$MouseY$` with the mouse coordinates
@@ -41,4 +41,4 @@ StringAlign=CenterCenter
 FontColor=FFFFFF
 Text=0, 0
 ```
-[download](https://github.com/NighthawkSLO/Slider.dll/raw/master/Skin/SliderExample_2.1.0.26.rmskin)
+[download](https://github.com/NighthawkSLO/Slider.dll/raw/master/Skin/SliderExample_2.2.1.38.rmskin)
