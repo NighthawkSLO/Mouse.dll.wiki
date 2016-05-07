@@ -26,8 +26,11 @@ Plugin=Slider.dll
 MouseButton=Left
 ClickAction=[!SetOption Text Text "$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
 DragAction=[!SetOption Text Text "$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
-ReleaseAction=[!SetOption Text Text "$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+ReleaseAction=[!SetOption Text Text "$mouseX$, $mouseY$"][!UpdateMeter Text][!SetOption Text2 Text "not holding"][!UpdateMeter Text2][!Redraw]
+HoldAction=[!SetOption Text2 Text "holding"][!UpdateMeter Text2][!Redraw]
+HoldDelay=300
 RelativeToSkin=1
+DynamicVariables=1
 
 [Text]
 Meter=STRING
@@ -40,5 +43,12 @@ AntiAlias=1
 StringAlign=CenterCenter
 FontColor=FFFFFF
 Text=0, 0
+
+[Text2]
+Meter=STRING
+MeterStyle=Text
+Y=R
+FontSize=8
+Text=not holding
 ```
 [download](https://github.com/NighthawkSLO/Slider.dll/raw/master/Skin/SliderExample_2.2.1.38.rmskin)
