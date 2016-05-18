@@ -3,10 +3,11 @@
 * **`MouseButton`** sets the mouse button to track.
     * Valid options are `Left` (default), `Right` and `Middle`
 
-* The plugin executes bangs when a mouse event happens. There are currently four action types:
+* The plugin executes bangs when a mouse event happens. There are currently five action types:
     * **`ClickAction`** and **`ReleaseAction`** get executed when a mouse button is pressed or released.
     * **`HoldAction`** gets executed when a mouse button is held for a delay
         * **`HoldDelay`** delay in miliseconds for the action - default `300`
+    * **`MoveAction`** gets executed when a the mouse moves.
     * **`DragAction`** gets executed when a mouse button is pressed and the mouse moves.
 
 * All actions substitute temporary variables `$MouseX$` and `$MouseY$` with the mouse coordinates
