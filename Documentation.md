@@ -1,55 +1,85 @@
 ### Options
 
-* **`MouseButton`** sets the mouse button to track.
-    * Valid options are `Left` (default), `Right` and `Middle`
+* The plugin executes bangs when a mouse event happens. Currently the plugin reads and executes left/right/middle mouse down/up actions similarly to existing [action options](https://docs.rainmeter.net/manual/mouse-actions/) but not limited to a meter. Along with these, the plugin adds additional action types.
+    * **`MoveAction`** gets executed when the mouse moves.
+    * **`LeftMouseDragAction`**, **`RightMouseDragAction`** and **`MiddleMouseDragAction`** get executed when their respective mouse button is pressed and the mouse moves - these do not override the `MoveAction` but are executed after it.
 
-* The plugin executes bangs when a mouse event happens. There are currently five action types:
-    * **`ClickAction`** and **`ReleaseAction`** get executed when a mouse button is pressed or released.
-    * **`HoldAction`** gets executed when a mouse button is held for a delay
-        * **`HoldDelay`** delay in miliseconds for the action - default `300`
-    * **`MoveAction`** gets executed when a the mouse moves.
-    * **`DragAction`** gets executed when a mouse button is pressed and the mouse moves.
-
-* All actions substitute temporary variables `$MouseX$` and `$MouseY$` with the mouse coordinates
+* In the same way as existing mouse actions do it, the plugin's actions substitute temporary variables `$MouseX$` and `$MouseY$` with the mouse coordinates
     * **`RelativeToSkin`** can be set to `0` to make the monitor's top-left corner the `0,0` coordinate, instead of the skin's top-left corner.
+    * **`NeedsFocus`** can be set to `1` to only allow the plugin to work if it's skin is currently selected.
+    * **`UpdateRate`** can be set from default `20` to set the interval (in milliseconds) for executing the plugin's move and drag actions.
+    * the plugin's measure can be paused or disabled but it has to have `DynamicVariables=1` and be updated to stop the actions from occurring.
 
 
 #### Example skin
+[download](https://github.com/NighthawkSLO/Mouse.dll/raw/master/Skin/Mouse_3.0.0.rmskin)
 ```ini
 [Rainmeter]
 Update=-1
 BackgroundMode=2
 SolidColor=000000
+ContextTitle=toggle
+ContextAction=[!ToggleMeasure measureMouse][!UpdateMeasure measureMouse][!SetOption Text Text "disabled"][!UpdateMeter Text][!Redraw]
+ContextTitle2=toggle relative
+ContextAction2=[!UpdateMeasure RelativeState][!UpdateMeasure measureMouse]
+ContextTitle3=toggle focus requirement
+ContextAction3=[!UpdateMeasure FocusState][!UpdateMeasure measureMouse]
+ContextTitle4=delay 0
+ContextAction4=[!SetOption measureMouse UpdateRate 20][!UpdateMeasure measureMouse]
+ContextTitle5=delay 1
+ContextAction5=[!SetOption measureMouse UpdateRate 50][!UpdateMeasure measureMouse]
+ContextTitle6=delay 2
+ContextAction6=[!SetOption measureMouse UpdateRate 80][!UpdateMeasure measureMouse]
+ContextTitle7=delay 3
+ContextAction7=[!SetOption measureMouse UpdateRate 200][!UpdateMeasure measureMouse]
 
-[mSlider]
+[Metadata]
+Author=NighthawkSLO
+Information=Skin that shows all the features of the mouse.dll plugin. | Use the right click "custom skin actions" context menu to toggle some options. | Uses all possible options for help with understanding the plugin's functionality.
+Version=3.0.0
+License=Creative Commons Attribution - Non - Commercial - Share Alike 4.0
+
+[RelativeState]
+Measure=Calc
+Formula=(RelativeState + 1) % 2
+;1 at startup, either 0 or 1
+UpdateDivider=-1
+
+[FocusState]
+Measure=Calc
+Formula=FocusState % 2 + 1
+;1 at startup, either 1 or 2
+UpdateDivider=-1
+
+[measureMouse]
 Measure=Plugin
-Plugin=Slider.dll
-MouseButton=Left
-ClickAction=[!SetOption Text Text "$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
-DragAction=[!SetOption Text Text "$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
-ReleaseAction=[!SetOption Text Text "$mouseX$, $mouseY$"][!UpdateMeter Text][!SetOption Text2 Text "not holding"][!UpdateMeter Text2][!Redraw]
-HoldAction=[!SetOption Text2 Text "holding"][!UpdateMeter Text2][!Redraw]
-HoldDelay=300
-RelativeToSkin=1
+Plugin=Mouse
+MouseMoveAction=[!SetOption Text Text "mouse move#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+LeftMouseDownAction=[!SetOption Text Text "Left mouse down#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+LeftMouseUpAction=[!SetOption Text Text "Left mouse up#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+LeftMouseDragAction=[!SetOption Text Text "Left mouse drag#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+RightMouseDownAction=[!SetOption Text Text "Right mouse down#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+RightMouseUpAction=[!SetOption Text Text "Right mouse up#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+RightMouseDragAction=[!SetOption Text Text "Right mouse drag#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+MiddleMouseDownAction=[!SetOption Text Text "Middle mouse down#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+MiddleMouseUpAction=[!SetOption Text Text "Middle mouse up#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
+MiddleMouseDragAction=[!SetOption Text Text "Middle mouse drag#CRLF#$mouseX$, $mouseY$"][!UpdateMeter Text][!Redraw]
 DynamicVariables=1
+RelativeToSkin=[RelativeState]
+UpdateRate=20
+NeedsFocus=([FocusState] - 1)
 
 [Text]
-Meter=STRING
-X=50
+Meter=String
+X=60
 Y=20
-W=100
+W=120
 H=40
 FontFace=Consolas
 AntiAlias=1
 StringAlign=CenterCenter
 FontColor=FFFFFF
-Text=0, 0
-
-[Text2]
-Meter=STRING
-MeterStyle=Text
 Y=R
 FontSize=8
-Text=not holding
+Text=nothing#CRLF#0, 0
 ```
-[download](https://github.com/NighthawkSLO/Slider.dll/raw/master/Skin/SliderExample_2.2.1.38.rmskin)
