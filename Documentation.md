@@ -1,7 +1,7 @@
 ### Options
 
 * The plugin executes bangs when a mouse event happens. Currently the plugin reads and executes left/right/middle mouse down/up actions similarly to existing [action options](https://docs.rainmeter.net/manual/mouse-actions/) but not limited to a meter. Along with these, the plugin adds additional action types.
-    * **`MoveAction`** gets executed when the mouse moves.
+    * **`MouseMoveAction`** gets executed when the mouse moves.
     * **`LeftMouseDragAction`**, **`RightMouseDragAction`** and **`MiddleMouseDragAction`** get executed when their respective mouse button is pressed and the mouse moves - these do not override the `MoveAction` but are executed after it.
 
 * In the same way as existing mouse actions do it, the plugin's actions substitute temporary variables `$MouseX$` and `$MouseY$` with the mouse coordinates
@@ -35,7 +35,7 @@ ContextAction7=[!SetOption measureMouse UpdateRate 200][!UpdateMeasure measureMo
 
 [Metadata]
 Author=NighthawkSLO
-Information=Skin that shows all the features of the mouse.dll plugin. | Use the right click "custom skin actions" context menu to toggle some options. | Uses all possible options for help with understanding the plugin's functionality.
+Information="Skin that shows all the features of the mouse.dll plugin. | Use the right click "custom skin actions" context menu to toggle some options. | Uses all possible options for help with understanding the plugin's functionality."
 Version=3.0.0
 License=Creative Commons Attribution - Non - Commercial - Share Alike 4.0
 
