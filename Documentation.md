@@ -12,7 +12,7 @@
 
 
 #### Example skin
-[download](https://github.com/NighthawkSLO/Mouse.dll/raw/master/Skin/Mouse_3.0.0.rmskin)
+[download](https://github.com/NighthawkSLO/Mouse.dll/raw/master/Skin/Mouse_3.0.1.rmskin)
 ```ini
 [Rainmeter]
 Update=-1
@@ -36,7 +36,7 @@ ContextAction7=[!SetOption measureMouse UpdateRate 200][!UpdateMeasure measureMo
 [Metadata]
 Author=NighthawkSLO
 Information="Skin that shows all the features of the mouse.dll plugin. | Use the right click "custom skin actions" context menu to toggle some options. | Uses all possible options for help with understanding the plugin's functionality."
-Version=3.0.0
+Version=3.0.1
 License=Creative Commons Attribution - Non - Commercial - Share Alike 4.0
 
 [RelativeState]
