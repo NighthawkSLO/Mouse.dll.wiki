@@ -27,7 +27,7 @@ ContextAction3=[!UpdateMeasure FocusState][!UpdateMeasure measureMouse]
 
 [Metadata]
 Author=NighthawkSLO
-Information=Skin that shows all the features of the mouse.dll plugin. | Use the right click "custom skin actions" context menu to toggle some options. | Uses all possible options for help with understanding the plugin's functionality.
+Information="""Skin that shows all the features of the mouse.dll plugin. | Use the right click "custom skin actions" context menu to toggle some options. | Uses all possible options for help with understanding the plugin's functionality."""
 Version=3.1.0
 License=Creative Commons Attribution - Non - Commercial - Share Alike 4.0
 
