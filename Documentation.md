@@ -7,7 +7,6 @@
 * In the same way as existing mouse actions do it, the plugin's actions substitute temporary variables `$MouseX$` and `$MouseY$` with the mouse coordinates
     * **`RelativeToSkin`** can be set to `0` to make the monitor's top-left corner the `0,0` coordinate, instead of the skin's top-left corner.
     * **`NeedsFocus`** can be set to `1` to only allow the plugin to work if it's skin is currently selected.
-    * **`UpdateRate`** can be set from default `20` to set the interval (in milliseconds) for executing the plugin's move and drag actions.
     * the plugin's measure can be paused or disabled but it has to have `DynamicVariables=1` and be updated to stop the actions from occurring.
 
 
